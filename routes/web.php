@@ -1,6 +1,11 @@
 <?php
 
+use App\Http\Controllers\OutputController;
+use App\Http\Controllers\IncomeController;
+use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ShowController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -35,6 +40,17 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+
+    Route::resource("/project", ProjectController::class);
+    Route::resource("/income", IncomeController::class);
+    Route::resource("/output", OutputController::class);
+    Route::resource("/partner", PartnerController::class);
+
+    Route::get("/show-partner/{id}", [ShowController::class,'ShowPartner' ])->name('showpartner');
+    Route::get("/create-partner/{id}", [ShowController::class,'CreatePartner' ])->name('createpartner');
+    Route::get("/output-form/{id}", [ShowController::class,'OutputForm' ])->name('outputform');
+    Route::get("/income-form/{id}", [ShowController::class,'IncomeForm' ])->name('incomeform');
 });
 
 
