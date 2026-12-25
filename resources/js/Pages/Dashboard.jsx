@@ -1,37 +1,18 @@
-import {Button} from 'primereact/button';
-import {Chart} from 'primereact/chart';
-import {Menu} from 'primereact/menu';
-import React, {useContext, useEffect, useRef, useState} from 'react';
+import { Chart } from 'primereact/chart';
+import React, { useContext, useEffect, useState } from 'react';
 import {LayoutContext} from '@/Layouts/layout/context/layoutcontext';
 import Layout from "@/Layouts/layout/layout.jsx";
 import DashboardInfoCard from "@/Components/DashboardInfoCard.jsx";
 
 const lineData = {
-    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
     datasets: [
-        {
-            label: 'First Dataset',
-            data: [65, 59, 80, 81, 56, 55, 40],
-            fill: false,
-            backgroundColor: '#2f4860',
-            borderColor: '#2f4860',
-            tension: 0.4
-        },
-        {
-            label: 'Second Dataset',
-            data: [28, 48, 40, 19, 86, 27, 90],
-            fill: false,
-            backgroundColor: '#00bb7e',
-            borderColor: '#00bb7e',
-            tension: 0.4
-        }
+        { label: 'Income', data: [65, 59, 80, 81, 56, 72, 86], fill: true, backgroundColor: 'rgba(137, 164, 103, .12)', borderColor: '#668548', tension: .38, pointRadius: 3, pointBackgroundColor: '#668548' },
+        { label: 'Expenditure', data: [28, 48, 40, 52, 42, 55, 47], fill: true, backgroundColor: 'rgba(209, 143, 97, .08)', borderColor: '#c87950', tension: .38, pointRadius: 3, pointBackgroundColor: '#c87950' }
     ]
 };
 
 const Dashboard = () => {
-    const [products, setProducts] = useState([]);
-    const menu1 = useRef(null);
-    const menu2 = useRef(null);
     const [lineOptions, setLineOptions] = useState({});
     const {layoutConfig} = useContext(LayoutContext);
 
@@ -109,7 +90,20 @@ const Dashboard = () => {
 
     return (
         <Layout>
-            <div className="grid">
+            <div className="town-dashboard">
+                <div className="town-welcome">
+                    <div>
+                        <span className="town-eyebrow">YOUR COMMUNITY, AT A GLANCE</span>
+                        <h1>A better view of <em>your town.</em></h1>
+                        <p>Track projects, people and the work moving your community forward.</p>
+                    </div>
+                    <div className="town-welcome-mark" aria-hidden="true"><i className="pi pi-sun"/><span>ST</span></div>
+                </div>
+                <div className="town-section-heading">
+                    <div><span className="town-eyebrow">OVERVIEW</span><h2>Town snapshot</h2></div>
+                    <span className="town-period"><i className="pi pi-calendar"/> This year</span>
+                </div>
+                <div className="grid town-stats">
                 <DashboardInfoCard title="Orders"
                                    value="152"
                                    icon="map-marker"
@@ -137,85 +131,14 @@ const Dashboard = () => {
                                    descriptionText="responded">
                 </DashboardInfoCard>
 
-                <div className="col-12 xl:col-6">
-                    <div className="card">
-                        <h5>Sales Overview</h5>
-                        <Chart type="line" data={lineData} options={lineOptions}/>
-                    </div>
                 </div>
-
-                <div className="col-12 xl:col-6">
-                    <div className="card">
-                        <div className="flex justify-content-between align-items-center mb-5">
-                            <h5>Best Selling Products</h5>
-                            <div>
-                                <Button type="button" icon="pi pi-ellipsis-v" rounded text className="p-button-plain"
-                                        onClick={(event) => menu1.current?.toggle(event)}/>
-                                <Menu
-                                    ref={menu1}
-                                    popup
-                                    model={[
-                                        {label: 'Add New', icon: 'pi pi-fw pi-plus'},
-                                        {label: 'Remove', icon: 'pi pi-fw pi-minus'}
-                                    ]}
-                                />
-                            </div>
-                        </div>
-                        <ul className="list-none p-0 m-0">
-                            <li className="flex flex-column md:flex-row md:align-items-center md:justify-content-between mb-4">
-                                <div>
-                                    <span className="text-900 font-medium mr-2 mb-1 md:mb-0">Space T-Shirt</span>
-                                    <div className="mt-1 text-600">Clothing</div>
-                                </div>
-                                <div className="mt-2 md:mt-0 flex align-items-center">
-                                    <div className="surface-300 border-round overflow-hidden w-10rem lg:w-6rem"
-                                         style={{height: '8px'}}>
-                                        <div className="bg-orange-500 h-full" style={{width: '50%'}}/>
-                                    </div>
-                                    <span className="text-orange-500 ml-3 font-medium">%50</span>
-                                </div>
-                            </li>
-                            <li className="flex flex-column md:flex-row md:align-items-center md:justify-content-between mb-4">
-                                <div>
-                                    <span className="text-900 font-medium mr-2 mb-1 md:mb-0">Portal Sticker</span>
-                                    <div className="mt-1 text-600">Accessories</div>
-                                </div>
-                                <div className="mt-2 md:mt-0 ml-0 md:ml-8 flex align-items-center">
-                                    <div className="surface-300 border-round overflow-hidden w-10rem lg:w-6rem"
-                                         style={{height: '8px'}}>
-                                        <div className="bg-cyan-500 h-full" style={{width: '16%'}}/>
-                                    </div>
-                                    <span className="text-cyan-500 ml-3 font-medium">%16</span>
-                                </div>
-                            </li>
-                            <li className="flex flex-column md:flex-row md:align-items-center md:justify-content-between mb-4">
-                                <div>
-                                    <span className="text-900 font-medium mr-2 mb-1 md:mb-0">Supernova Sticker</span>
-                                    <div className="mt-1 text-600">Accessories</div>
-                                </div>
-                                <div className="mt-2 md:mt-0 ml-0 md:ml-8 flex align-items-center">
-                                    <div className="surface-300 border-round overflow-hidden w-10rem lg:w-6rem"
-                                         style={{height: '8px'}}>
-                                        <div className="bg-pink-500 h-full" style={{width: '67%'}}/>
-                                    </div>
-                                    <span className="text-pink-500 ml-3 font-medium">%67</span>
-                                </div>
-                            </li>
-                            <li className="flex flex-column md:flex-row md:align-items-center md:justify-content-between mb-4">
-                                <div>
-                                    <span className="text-900 font-medium mr-2 mb-1 md:mb-0">Wonders Notebook</span>
-                                    <div className="mt-1 text-600">Office</div>
-                                </div>
-                                <div className="mt-2 md:mt-0 ml-0 md:ml-8 flex align-items-center">
-                                    <div className="surface-300 border-round overflow-hidden w-10rem lg:w-6rem"
-                                         style={{height: '8px'}}>
-                                        <div className="bg-green-500 h-full" style={{width: '35%'}}/>
-                                    </div>
-                                    <span className="text-green-500 ml-3 font-medium">%35</span>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
+                <div className="town-section-heading town-finance-heading">
+                    <div><span className="town-eyebrow">FINANCIAL PULSE</span><h2>Resources at work</h2></div>
+                    <span className="town-period">A view across the year</span>
+                </div>
+                <div className="town-chart-card">
+                    <div className="town-card-heading"><div><h3>Money in &amp; out</h3><p>A monthly look at community finances</p></div><span className="town-chart-note"><i className="pi pi-circle-fill"/> Income <i className="pi pi-circle-fill second"/> Expenditure</span></div>
+                    <div className="town-chart"><Chart type="line" data={lineData} options={{...lineOptions, maintainAspectRatio: false, plugins: {...lineOptions.plugins, legend: {display: false}}, scales: { ...lineOptions.scales, y: {...lineOptions.scales?.y, beginAtZero: true, border: {display:false}}, x: {...lineOptions.scales?.x, border: {display:false}} }}} /></div>
                 </div>
             </div>
         </Layout>

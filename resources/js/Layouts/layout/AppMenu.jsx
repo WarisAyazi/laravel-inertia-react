@@ -9,7 +9,7 @@ const AppMenu = () => {
 
     const model = [
         {
-            label: "Home",
+            label: "Workspace",
             items: [
                 {
                     label: "Dashboard",
@@ -18,18 +18,28 @@ const AppMenu = () => {
                 },
                 {
                     label: "Projects",
-                    icon: "pi pi-fw pi-project",
+                    icon: "pi pi-fw pi-briefcase",
                     to: route("project.index"),
                 },
                 {
                     label: "Partners",
-                    icon: "pi pi-fw pi-project",
+                    icon: "pi pi-fw pi-users",
                     to: route("partner.index"),
                 },
                 {
-                    label: "Button",
-                    icon: "pi pi-fw pi-id-card",
-                    to: route("button"),
+                    label: "Income",
+                    icon: "pi pi-fw pi-wallet",
+                    to: route("income.index"),
+                },
+                {
+                    label: "Diary",
+                    icon: "pi pi-fw pi-book",
+                    to: route("diary.index"),
+                },
+                {
+                    label: "Expenditure",
+                    icon: "pi pi-fw pi-chart-line",
+                    to: route("output.index"),
                 },
             ],
         },

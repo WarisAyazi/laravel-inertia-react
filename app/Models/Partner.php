@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Partner extends Model
 {
-    protected $fillable = ["name", "last","phone","email","share", "project_id"];
+    protected $fillable = ["name", "last","phone","email","share",];
 
-     protected $casts = [
-    'created_at' => 'date:Y-m-d',
+  protected $casts = [
+    'created_at' => 'datetime:Y-m-d H:i',
+    'updated_at' => 'datetime:Y-m-d H:i',
 ];
 }
  

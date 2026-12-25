@@ -8,7 +8,8 @@ class Project extends Model
 {
     protected $fillable = ["name", "type",'task', "priority",'duration', "start_date", 'due_date', 'status'];
 
-     protected $casts = [
-    'created_at' => 'date:Y-m-d:m-s',
+   protected $casts = [
+    'created_at' => 'datetime:Y-m-d H:i',
+    'updated_at' => 'datetime:Y-m-d H:i',
 ];
 }

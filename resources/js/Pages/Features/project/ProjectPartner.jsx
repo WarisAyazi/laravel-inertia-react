@@ -19,6 +19,7 @@ const StyledMain = styled.div`
     gap: 5rem;
 `;
 function ProjectPartner({ mainPartners, subPartners, projectId }) {
+    console.log(subPartners);
     return (
         <StyledMain>
             <Row type="horizontal">
@@ -30,7 +31,7 @@ function ProjectPartner({ mainPartners, subPartners, projectId }) {
                         variation="primary"
                         href={route("createpartner", projectId)}
                     >
-                        Add Partner
+                        Add Sub Partner
                     </LinkBtn>
                     <LinkBtn
                         size="medium"

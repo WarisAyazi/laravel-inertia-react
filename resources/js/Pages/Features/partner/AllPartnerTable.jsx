@@ -5,6 +5,7 @@ import Table from "@/ui/Table";
 import FindById from "../../../ui/FindById";
 import styled from "styled-components";
 import Layout from "@/Layouts/layout/layout";
+import { formatCurrency } from "@/utils/helpers";
 const Center = styled.div`
     display: flex;
     align-items: center;
@@ -12,7 +13,7 @@ const Center = styled.div`
     padding: 3rem 1rem;
 `;
 
-function AllPartnersTable({ partners, pid }) {
+function AllPartnersTable({ partners }) {
     return (
         <div>
             <Row type="horizontal">
@@ -24,25 +25,27 @@ function AllPartnersTable({ partners, pid }) {
                 <Table
                     columns={
                         partners[0]?.project_id
-                            ? "1fr 2fr 2fr 2fr 2fr 2fr 3fr 2fr"
-                            : "1fr 2fr 2fr 2fr 2fr 2fr 3fr "
+                            ? "1fr 2fr 2fr 2fr  2fr 2fr 3fr 2fr"
+                            : "1fr 2fr 2fr  2fr 3fr "
                     }
                 >
                     <Table.Header>
                         <div>ID</div>
                         <div>Name</div>
                         <div>Last Name</div>
-                        <div>Phone</div>
-                        <div>Email</div>
                         {partners[0]?.project_id ? (
-                            <div>Money $</div>
+                            <>
+                                <div>Afghani</div>
+                                <div>Rate</div>
+                                <div>Dollar</div>
+                            </>
                         ) : (
                             <div>Share %</div>
                         )}
                         <div>Partnership Date</div>
                         {partners[0]?.project_id && <div>Action </div>}
                     </Table.Header>
-                    {partners === undefined ? (
+                    {partners[0] === undefined ? (
                         <Center>
                             <p>No data could be found</p>
                         </Center>
@@ -54,9 +57,22 @@ function AllPartnersTable({ partners, pid }) {
                                     <div>{pro.id}</div>
                                     <div>{pro.name}</div>
                                     <div>{pro.last}</div>
-                                    <div>{pro.phone}</div>
-                                    <div>{pro.email}</div>
-                                    <div>{pro.share}</div>
+                                    {partners[0]?.project_id ? (
+                                        <>
+                                            <div>
+                                                {formatCurrency(pro.money_af)}{" "}
+                                                Af
+                                            </div>
+                                            <div>
+                                                {formatCurrency(pro.rate)}{" "}
+                                            </div>
+                                            <div>
+                                                {formatCurrency(pro.money_us)} $
+                                            </div>
+                                        </>
+                                    ) : (
+                                        <div>{pro.share}</div>
+                                    )}
                                     <div>{pro.created_at}</div>
                                     {partners[0]?.project_id && (
                                         <LinkBtn

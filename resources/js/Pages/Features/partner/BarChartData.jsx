@@ -31,9 +31,9 @@ export default function BarChartData({ data, main }) {
         const key = current.name.trim();
 
         if (acc[key]) {
-            acc[key].share += Number(current.share);
+            acc[key].money_af += Number(current.money_af);
         } else {
-            acc[key] = { who: key, share: Number(current.share) };
+            acc[key] = { who: key, money_af: Number(current.money_af) };
         }
         return acc;
     }, {});
@@ -43,7 +43,7 @@ export default function BarChartData({ data, main }) {
 
     // 2. Calculate Total Income for the separate chart/card
     const totalIncome = processedData.reduce(
-        (sum, item) => sum + item.share,
+        (sum, item) => sum + item.money_af,
         0,
     );
 
@@ -77,7 +77,7 @@ export default function BarChartData({ data, main }) {
                         color: "#1e293b",
                     }}
                 >
-                    Amounts ($)
+                    Amounts Af
                 </h2>
                 <ResponsiveContainer width="100%" height="85%">
                     <BarChart
@@ -108,7 +108,7 @@ export default function BarChartData({ data, main }) {
                         />
                         <Legend />
                         <Bar
-                            dataKey="share"
+                            dataKey="money_af"
                             name="Amount"
                             radius={[4, 4, 0, 0]}
                         >

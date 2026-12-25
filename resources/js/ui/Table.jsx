@@ -2,12 +2,14 @@ import { createContext, useContext } from "react";
 import styled from "styled-components";
 
 const StyledTable = styled.div`
-    border: 1px solid var(--color-grey-200);
+    border: 1px solid var(--town-line, var(--color-grey-200));
     width: 100%;
-    font-size: 1rem;
+    min-width: 0;
+    font-size: 1.3rem;
     background-color: var(--color-grey-0);
-    border-radius: 7px;
-    /* overflow: scroll; */
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 6px 20px rgba(38, 54, 42, .035);
     margin-top: 1rem;
     margin-bottom: 4rem;
 `;
@@ -17,24 +19,28 @@ const CommonRow = styled.div`
     grid-template-columns: ${(props) => props.columns};
     /* display: flex;
      justify-content: space-around;  */
-    column-gap: 2.4rem;
+    column-gap: 1.2rem;
+    min-width: 760px;
     align-items: center;
     transition: none;
 `;
 
 const StyledHeader = styled(CommonRow)`
-    padding: 1.6rem 2.4rem;
+    padding: 1.3rem 1.6rem;
 
     background-color: var(--color-grey-50);
     border-bottom: 1px solid var(--color-grey-100);
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.06em;
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--color-grey-600);
 `;
 
 const StyledRow = styled(CommonRow)`
-    padding: 1.2rem 2.4rem;
+    padding: 1.1rem 1.6rem;
+    min-height: 4.8rem;
+    overflow-wrap: anywhere;
 
     &:not(:last-child) {
         border-bottom: 1px solid var(--color-grey-100);
@@ -43,7 +49,7 @@ const StyledRow = styled(CommonRow)`
         background-color: var(--color-grey-50);
     }
     &:hover {
-        background-color: var(--color-grey-200);
+        background-color: #f1f5ee;
     }
 `;
 

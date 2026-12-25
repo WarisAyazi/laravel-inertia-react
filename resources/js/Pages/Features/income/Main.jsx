@@ -18,6 +18,8 @@ const StyledBtn = styled.div`
 `;
 
 function Main({ income, project }) {
+    console.log(income);
+
     return (
         <StyledMain>
             <Row type="horizontal">

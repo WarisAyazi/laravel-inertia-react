@@ -67,21 +67,43 @@ class ProjectController extends Controller
     public function show(string $id)
     {
         $project = Project::findOrFail($id);
+
         $outputs = DB::table('projects')
-        ->join('outputs', 'outputs.project_id', '=', 'projects.id')
-        ->where('projects.id', $id)
-            ->select('outputs.id as output_id' , 'outputs.how_much as output_amount', 'outputs.created_at as output_date')
+            ->join('outputs', 'outputs.project_id', '=', 'projects.id')
+            ->where('projects.id', $id)
+            ->select('outputs.id as output_id' , 'outputs.money_af', 'outputs.created_at as output_date')
             ->distinct( 'output_id')
             ->get();
+
+        $output = DB::table('projects')
+            ->join('outputs', 'outputs.project_id', '=', 'projects.id')
+            ->join('partners', 'partners.id' , '=', "outputs.partner_id")
+            ->where('projects.id', $id)
+            ->select('outputs.*', "partners.name as who")
+            ->distinct( 'output_id')
+            ->get();
+
         $incomes = DB::table('projects')
-        ->join("incomes", "incomes.project_id", "=", "projects.id")        
-        ->where('projects.id', $id)
-            ->select("incomes.id as income_id" ,'incomes.how_much as income_amount', 'incomes.created_at as income_date')
+            ->join("incomes", "incomes.project_id", "=", "projects.id")        
+            ->where('projects.id', $id)
+            ->select("incomes.id as income_id" ,'incomes.money_af', 'incomes.created_at as income_date')
             ->distinct('income_id')
             ->get();
+
+        $income = DB::table('projects')
+            ->join("incomes", "incomes.project_id", "=", "projects.id")
+            ->join('partners', 'partners.id' , '=', "incomes.partner_id")        
+            ->where('projects.id', $id)
+            ->select("incomes.*", "partners.name as who")
+            ->distinct('income_id')
+            ->get();
+
         return Inertia::render("Features/project/Project",['project'=>$project,
-        'outputs' => $outputs,
-        'incomes' => $incomes]);
+            'outputs' => $outputs,
+            'output' => $output,
+            'incomes' => $incomes,
+            'income' => $income,
+        ]);
     }
 
     /**

@@ -12,6 +12,24 @@ const Row = styled.div`
         `}
 
     ${(props) =>
+        props.type === "statistic" &&
+        css`
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+        `}
+    ${(props) =>
+        props.type === "rate" &&
+        css`
+            display: grid;
+            grid-template-columns: 2fr 1fr 2fr;
+            align-items: center;
+            justify-content: space-between;
+            // padding-right: 3rem;
+            gap: 2rem;
+        `}
+
+    ${(props) =>
         props.type === "vartical" &&
         css`
             flex-direction: column;

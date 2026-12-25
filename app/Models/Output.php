@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Output extends Model
 {
-    protected $fillable = ["who", "which_part", "how_much", 'type', 'project_id'];    
+    protected $fillable = ["partner_id", "which_part","rate", "money_af","money_us", 'project_id'];    
 
-     protected $casts = [
-    'created_at' => 'date:Y-m-d -- m:s',
-    'updated_at' => 'date:Y-m-d -- m:s',
+
+
+protected $casts = [
+    'created_at' => 'datetime:Y-m-d H:i',
+    'updated_at' => 'datetime:Y-m-d H:i',
 ];
 }

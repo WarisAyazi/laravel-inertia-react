@@ -31,7 +31,7 @@ const FormRow = styled.div`
                 justify-content: end;
                 align-items: end;
                 gap: 1.2rem;
-                padding-right: 4rem;
+                // padding-right: 4rem;
                 margin-top: 2rem;
             }
         `}

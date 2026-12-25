@@ -7,6 +7,8 @@ import Layout from "@/Layouts/layout/layout";
 import styled from "styled-components";
 import LinkBtn from "@/ui/LinkBtn";
 import Statistic from "./Statistic";
+import StatisticIncome from "../income/Statistic";
+import StatisticOutput from "../output/Statistic";
 
 const StyledBtn = styled.div`
     display: flex;
@@ -18,7 +20,7 @@ const StyledMain = styled.div`
     gap: 5rem;
 `;
 
-function Project({ project, incomes, outputs }) {
+function Project({ project, incomes, outputs, income, output }) {
     return (
         <StyledMain>
             <Head title={project.name} />
@@ -26,6 +28,15 @@ function Project({ project, incomes, outputs }) {
             <Row type="horizontal">
                 <Heading as="h1">{project.name} </Heading>
                 <StyledBtn>
+                    <LinkBtn size="medium" href={route("result", project.id)}>
+                        Result
+                    </LinkBtn>
+                    <LinkBtn
+                        size="medium"
+                        href={route("diary.show", project.id)}
+                    >
+                        Project Diary
+                    </LinkBtn>
                     <LinkBtn
                         size="medium"
                         href={route("showpartner", project.id)}
@@ -55,6 +66,9 @@ function Project({ project, incomes, outputs }) {
                 </StyledBtn>
             </Row>
             <Row type="horizontal">
+                <ProjectTable projects={project} />
+            </Row>
+            <Row type="horizontal">
                 <Statistic
                     startDate={project.start_date}
                     dueDate={project.due_date}
@@ -62,11 +76,10 @@ function Project({ project, incomes, outputs }) {
                     incomes={incomes}
                 />
             </Row>
-            <Row type="horizontal">
-                <ProjectTable projects={project} />
-            </Row>
-            <Row type="horizontal">
-                <getPro projects={project} />
+            <Row type="statistic">
+                <StatisticIncome data={income} />
+
+                <StatisticOutput data={output} />
             </Row>
         </StyledMain>
     );

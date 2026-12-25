@@ -20,13 +20,13 @@ const Form = styled.form`
     ${(props) =>
         props.type === "create" &&
         css`
-            /* padding: 2.4rem 4rem; */
+            padding: 2.4rem 4rem;
             // border: 1px solid var(--color-grey-100);
             // border-radius: var(--border-radius-md);
             // background-color: var(--color-grey-100);
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1rem;
+            gap: 3rem;
             align-items: start;
         `}
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DiaryController;
 use App\Http\Controllers\OutputController;
 use App\Http\Controllers\IncomeController;
 use App\Http\Controllers\PartnerController;
@@ -46,11 +47,15 @@ Route::middleware('auth')->group(function () {
     Route::resource("/income", IncomeController::class);
     Route::resource("/output", OutputController::class);
     Route::resource("/partner", PartnerController::class);
+    Route::resource("/diary", DiaryController::class);
 
     Route::get("/show-partner/{id}", [ShowController::class,'ShowPartner' ])->name('showpartner');
+    Route::get("/sub-partner", [ShowController::class,'subpartner' ])->name('subpartner');
     Route::get("/create-partner/{id}", [ShowController::class,'CreatePartner' ])->name('createpartner');
     Route::get("/output-form/{id}", [ShowController::class,'OutputForm' ])->name('outputform');
     Route::get("/income-form/{id}", [ShowController::class,'IncomeForm' ])->name('incomeform');
+    Route::get("/diary-project/{id}", [ShowController::class,'createDiaryForProject' ])->name('diary-project');
+    Route::get("/result/{id}", [ShowController::class,'result' ])->name('result');
 });
 
 

@@ -1,0 +1,16 @@
+{
+  "folders": [
+	{
+		"path": "../../../../../Ulfat-v2-main"
+	},
+	{
+		"path": "../../../.."
+	},
+	{
+		"path": "../../../../../nlp"
+	}
+],
+  "settings": {
+    "liveServer.settings.multiRootWorkspaceName": "nlp"
+  }
+}

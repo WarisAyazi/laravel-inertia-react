@@ -1,40 +1,11 @@
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
-import Sidebar from "./Sidebar";
-import styled from "styled-components";
-import Header from "./Header";
 import { Toaster } from "react-hot-toast";
-import { useEffect } from "react";
-
-const StyledApplayout = styled.div`
-    // display: grid;
-    // grid-template-columns: 30rem 110rem;
-    // grid-template-rows: auto 1fr;
-    max-width: 140rem;
-    margin: 0 auto;
-`;
-
-const Main = styled.div`
-    background-color: var(--color-grey-100);
-    padding: 4rem 3.8rem 13.4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-    height: auto;
-`;
 
 function AppLayout({ children }) {
-    useEffect(() => {
-        const hasVisdted = sessionStorage.getItem("hasVisited");
-
-        if (!hasVisdted) {
-            sessionStorage.setItem("hasVisited", "true");
-            window.location.reload();
-        }
-    }, []);
     return (
         <AuthenticatedLayout>
-            <StyledApplayout>
-                <Main>{children}</Main>
+            <>
+                {children}
                 <Toaster
                     position="top-center"
                     gutter={12}
@@ -55,7 +26,7 @@ function AppLayout({ children }) {
                         },
                     }}
                 />
-            </StyledApplayout>
+            </>
         </AuthenticatedLayout>
     );
 }

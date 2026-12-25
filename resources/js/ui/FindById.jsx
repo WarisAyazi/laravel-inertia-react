@@ -40,6 +40,12 @@ function FindById({ group }) {
                     replace: true,
                 });
             }
+            if (group === "diary") {
+                get(route("diary.index"), {
+                    preserveState: true,
+                    replace: true,
+                });
+            }
         }, 200);
         return () => clearTimeout(timeout);
     }, [data.search]);

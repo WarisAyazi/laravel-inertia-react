@@ -10,6 +10,8 @@ import Input from "@/ui/Input";
 import toast from "react-hot-toast";
 import Layout from "@/Layouts/layout/layout";
 import Heading from "@/ui/Heading";
+import Row from "@/ui/Row";
+import { useState } from "react";
 
 function IncomeForm({ income, id, partners }) {
     const incomeId = income ? income.id : null;
@@ -19,23 +21,22 @@ function IncomeForm({ income, id, partners }) {
             incomeId
                 ? {
                       id: income.id,
-                      who: income.who,
-                      type: income.type,
-                      how_much: income.how_much,
+                      partner_id: income.partner_id,
+                      rate: income.rate,
+                      money_af: income.money_af,
+                      money_us: income.money_us,
                       which_part: income.which_part,
                       project_id: income.project_id,
                   }
                 : {
-                      who: "",
-                      type: "",
-                      how_much: "",
+                      partner_id: "",
+                      rate: "65",
+                      money_af: "",
+                      money_us: "",
                       which_part: "",
                       project_id: id,
                   },
         );
-    const priorities = ["High", "Medium", "Low"];
-    const statues = ["On track", "In progress", "Behind schedule", "Critical"];
-    const types = ["Electronic", "Physical"];
 
     function onSubmit(e) {
         e.preventDefault();
@@ -79,66 +80,95 @@ function IncomeForm({ income, id, partners }) {
                         />
                     </FormRow>
                     <FormRow type="student">
-                        <Label htmlFor="who">
-                            Who want to add income (Partners)
+                        <Label htmlFor="how_much">
+                            How Much Money You Want to Add?
+                        </Label>
+                        <Row type="rate">
+                            <div>
+                                <Label htmlFor="how_much">Afghani</Label>
+                                <Input
+                                    type="number"
+                                    id="money_af"
+                                    value={data.money_af}
+                                    onChange={(e) =>
+                                        setData("money_af", e.target.value)
+                                    }
+                                    placeholder="Afghani"
+                                />
+                                {errors.money_af && (
+                                    <p className="text-red-600">
+                                        {errors.money_af}
+                                    </p>
+                                )}
+                            </div>
+                            <div>
+                                <Label htmlFor="rate"> Rate </Label>
+                                <Input
+                                    type="number"
+                                    id="rate"
+                                    value={data.rate}
+                                    onChange={(e) =>
+                                        setData("rate", e.target.value)
+                                    }
+                                    placeholder="Exchange Rate"
+                                />
+                                {errors.rate && (
+                                    <p className="text-red-600">
+                                        {errors.rate}
+                                    </p>
+                                )}
+                            </div>
+                            <div>
+                                <Label htmlFor="money_us">Dollar </Label>
+                                <Input
+                                    type="number"
+                                    id="money_us"
+                                    value={
+                                        (data.money_us =
+                                            data.money_af / data.rate)
+                                    }
+                                    onChange={(e) =>
+                                        setData("money_us", e.target.value)
+                                    }
+                                    placeholder="US Dollar"
+                                />
+                                {errors.money_us && (
+                                    <p className="text-red-600">
+                                        {errors.money_us}
+                                    </p>
+                                )}
+                            </div>
+                        </Row>
+                    </FormRow>
+                </div>
+
+                <div>
+                    <FormRow type="student">
+                        <Label htmlFor="partner_id">
+                            Who want to add Money (Partners)
                         </Label>
                         <Select
-                            id="who"
-                            value={data.who}
-                            onChange={(e) => setData("who", e.target.value)}
+                            id="partner_id"
+                            value={data.partner_id}
+                            onChange={(e) =>
+                                setData("partner_id", e.target.value)
+                            }
                             aria-label="Default select example"
                         >
                             <option value="" defaultChecked>
                                 Partners
                             </option>
                             {partners.map((partner) => (
-                                <option value={partner.name} key={partner.id}>
+                                <option value={partner.id} key={partner.id}>
                                     {partner.name} {partner.last}
                                 </option>
                             ))}
                         </Select>
 
-                        {errors.who && (
-                            <p classwho="text-red-600">{errors.who}</p>
-                        )}
-                    </FormRow>
-
-                    <FormRow type="student">
-                        <Label htmlFor="type">Income Type</Label>
-                        <Select
-                            id="type"
-                            aria-label="Default select example"
-                            value={data.type}
-                            onChange={(e) => setData("type", e.target.value)}
-                        >
-                            <option value="" defaultChecked>
-                                Income Type
-                            </option>
-                            {types.map((type) => (
-                                <option value={type} key={type}>
-                                    {type}
-                                </option>
-                            ))}
-                        </Select>
-                        {errors.type && (
-                            <p className="text-red-600">{errors.type}</p>
-                        )}
-                    </FormRow>
-                </div>
-                <div>
-                    <FormRow type="student">
-                        <Label htmlFor="how_much">How Much Want to Add</Label>
-                        <Input
-                            type="integer"
-                            id="how_much"
-                            value={data.how_much}
-                            onChange={(e) =>
-                                setData("how_much", e.target.value)
-                            }
-                            placeholder="How Much Want to Add"
-                        />
-                        {errors.how_much && (
-                            <p className="text-red-600">{errors.how_much}</p>
+                        {errors.partner_id && (
+                            <p classpartner_id="text-red-600">
+                                {errors.partner_id}
+                            </p>
                         )}
                     </FormRow>
                     <FormRow type="student">

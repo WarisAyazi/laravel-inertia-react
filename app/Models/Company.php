@@ -8,7 +8,8 @@ class Company extends Model
 {
     protected $fillable = ["com_name"];
 
-     protected $casts = [
-    'created_at' => 'date:Y-m-d',
+   protected $casts = [
+    'created_at' => 'datetime:Y-m-d H:i',
+    'updated_at' => 'datetime:Y-m-d H:i',
 ];
 }

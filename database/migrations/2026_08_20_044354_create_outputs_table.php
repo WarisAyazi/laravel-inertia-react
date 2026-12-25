@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('outputs', function (Blueprint $table) {
             $table->id();
-            $table->string("who");
             $table->string('which_part');
-            $table->integer('how_much');
-            $table->string("type");
+            $table->float('money_af');
+            $table->float('money_us');
+            $table->float("rate");
+            $table->foreignId('partner_id')->references('id')->on('partners');
             $table->foreignId('project_id')->references('id')->on('projects');
             $table->timestamps();
         });

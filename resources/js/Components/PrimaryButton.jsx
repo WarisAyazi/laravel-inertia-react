@@ -5,7 +5,7 @@ export default function PrimaryButton({ className = '', disabled, children, ...p
         <Button
             {...props}
             className={
-                `bg-gray-800 border border-transparent rounded-md font-medium  text-white capitalize tracking-widest hover:bg-gray-700 focus:bg-gray-700 active:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition ease-in-out duration-150 ${
+                `bg-[color:var(--primary-color)] border border-transparent rounded-md font-medium text-white capitalize tracking-widest hover:bg-[color:var(--town-green-deep)] focus:bg-[color:var(--town-green-deep)] active:bg-[color:var(--town-green-deep)] focus:outline-none focus:ring-2 focus:ring-[color:var(--primary-color)] focus:ring-offset-2 transition ease-in-out duration-150 ${
                     disabled && 'opacity-25'
                 } ` + className
             }

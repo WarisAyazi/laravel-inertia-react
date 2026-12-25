@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Income;
+use App\Models\Partner;
 use App\Models\Project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,13 +33,14 @@ class IncomeController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'who' => 'required|string',
+            'partner_id' => 'required|integer',
             'which_part' => 'required|string',
-            'how_much' => 'required|integer',
+            'money_af' => 'required',
+            'money_us' => 'required',
+            'rate' => 'required',
             'project_id' => 'required|integer',
-            'type' => 'required|string',
-        ]);
-
+            ]);
+            
         $income = Income::create($request->all());
         return redirect()->route('income.show', $income->project_id);
     }
@@ -48,7 +50,11 @@ class IncomeController extends Controller
      */
     public function show(string $id)
     {
-        $income = Income::where('project_id', $id)->get();
+        $income = DB::table("incomes")
+                    ->join('partners', 'partners.id' , '=', "incomes.partner_id")
+                    ->select(["incomes.*", "partners.name as who"])
+                    ->where("incomes.project_id", "=", $id)
+                    ->get();
         $project = Project::findOrFail($id);
         return Inertia::render("Features/income/Main", [
             'income' => $income,
@@ -62,8 +68,11 @@ class IncomeController extends Controller
     public function edit(string $id)
     {
         $income = Income::findOrFail($id);
+        $partners = Partner::all();
+
         return Inertia::render("Features/income/IncomeForm", [
             'income' => $income,
+            'partners'=> $partners
         ]);
     }
 
@@ -73,11 +82,12 @@ class IncomeController extends Controller
     public function update(Request $request, string $id)
     {
         $request->validate([
-            'who' => 'required|string',
+            'partner_id' => 'required|integer',
             'which_part' => 'required|string',
-            'how_much' => 'required|integer',
+            'money_af' => 'required',
+            'money_us' => 'required',
+            'rate' => 'required',            
             'project_id' => 'required|integer',
-            'type' => 'required|string',
         ]);
 
         $income = Income::findOrFail($id);

@@ -29,7 +29,7 @@ function ProjectForm({ project }) {
                       status: project.status,
                   }
                 : {
-                      name: "Ahmad",
+                      name: "Take item for university",
                       type: "General",
                       priority: "High",
                       start_date: "",

@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Income extends Model
 {
-    protected $fillable = ["who", "type", "how_much", "which_part", "project_id"];
+    protected $fillable = ["partner_id", "rate", "money_af","money_us", "which_part", "project_id"];
 
-     protected $casts = [
-    'created_at' => 'date:Y-m-d',
+  protected $casts = [
+    'created_at' => 'datetime:Y-m-d H:i',
+    'updated_at' => 'datetime:Y-m-d H:i',
 ];
     
 }

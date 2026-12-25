@@ -30,9 +30,9 @@ export default function Statistic({ data }) {
         const key = current.who.trim();
 
         if (acc[key]) {
-            acc[key].how_much += Number(current.how_much);
+            acc[key].money_af += Number(current.money_af);
         } else {
-            acc[key] = { who: key, how_much: Number(current.how_much) };
+            acc[key] = { who: key, money_af: Number(current.money_af) };
         }
         return acc;
     }, {});
@@ -41,7 +41,7 @@ export default function Statistic({ data }) {
 
     // 2. Compute overall summary aggregates
     const totalAccumulatedIncome = processedData.reduce(
-        (sum, entry) => sum + entry.how_much,
+        (sum, entry) => sum + entry.money_af,
         0,
     );
 
@@ -87,24 +87,6 @@ export default function Statistic({ data }) {
                         AF
                     </span>
                 </h1>
-                <div
-                    style={{
-                        marginTop: "12px",
-                        height: "4px",
-                        background: "rgba(255,255,255,0.2)",
-                        borderRadius: "10px",
-                        overflow: "hidden",
-                    }}
-                >
-                    <div
-                        style={{
-                            width: "100%",
-                            height: "100%",
-                            background: "#ffffff",
-                            borderRadius: "10px",
-                        }}
-                    ></div>
-                </div>
             </div>
 
             {/* Bottom Row Charts Container */}
@@ -150,7 +132,7 @@ export default function Statistic({ data }) {
                                 }
                                 outerRadius={100}
                                 fill="#8884d8"
-                                dataKey="how_much"
+                                dataKey="money_af"
                                 nameKey="who"
                             >
                                 {processedData.map((entry, index) => (
@@ -227,7 +209,7 @@ export default function Statistic({ data }) {
                             />
                             <Legend />
                             <Bar
-                                dataKey="how_much"
+                                dataKey="money_af"
                                 name="Amount"
                                 radius={[4, 4, 0, 0]}
                             >

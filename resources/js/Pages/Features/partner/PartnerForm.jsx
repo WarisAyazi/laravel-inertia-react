@@ -10,8 +10,9 @@ import Input from "@/ui/Input";
 import toast from "react-hot-toast";
 import Layout from "@/Layouts/layout/layout";
 import Heading from "@/ui/Heading";
+import Row from "@/ui/Row";
 
-function PartnerForm({ partner, id }) {
+function PartnerForm({ partner, project_id, partners }) {
     const partnerId = partner ? partner.id : null;
 
     const { data, setData, post, get, put, processing, errors, reset } =
@@ -19,20 +20,18 @@ function PartnerForm({ partner, id }) {
             partnerId
                 ? {
                       id: partner.id,
-                      name: partner.name,
-                      last: partner.last,
-                      phone: partner.phone,
-                      email: partner.email,
-                      share: partner.share,
-                      project_id: id,
+                      money_af: partner.money_af,
+                      money_us: partner.money_us,
+                      rate: partner.rate,
+                      project_id: partner.project_id,
+                      partner_id: partner.partner_id,
                   }
                 : {
-                      name: "Ahmad",
-                      last: "Ali",
-                      phone: "456789",
-                      email: "abc@gmail.com",
-                      share: "30",
-                      project_id: id,
+                      rate: "",
+                      money_af: "",
+                      money_us: "",
+                      project_id: project_id,
+                      partner_id: "",
                   },
         );
 
@@ -65,88 +64,103 @@ function PartnerForm({ partner, id }) {
             </Heading>
             <Form type="create" method="POST" onSubmit={onSubmit}>
                 <div>
-                    {id && (
-                        <FormRow type="student">
-                            <Label htmlFor="project_id">Project Name</Label>
-                            <Input
-                                type="text"
-                                id="project_id"
-                                disabled
-                                value={data.project_id}
-                            />
-                        </FormRow>
-                    )}
                     <FormRow type="student">
-                        <Label htmlFor="name">Partner Name</Label>
+                        <Label htmlFor="project_id">Project ID</Label>
                         <Input
                             type="text"
-                            id="name"
-                            value={data.name}
-                            onChange={(e) => setData("name", e.target.value)}
-                            placeholder="Partner Name"
+                            id="project_id"
+                            disabled
+                            value={data.project_id}
                         />
-                        {errors.name && (
-                            <p className="text-red-600">{errors.name}</p>
-                        )}
-                    </FormRow>
-                    <FormRow type="student">
-                        <Label htmlFor="last">Partner Name Last</Label>
-                        <Input
-                            type="text"
-                            id="last"
-                            value={data.last}
-                            onChange={(e) => setData("last", e.target.value)}
-                            placeholder="Partner Name"
-                        />
-                        {errors.last && (
-                            <p className="text-red-600">{errors.last}</p>
-                        )}
                     </FormRow>
 
                     <FormRow type="student">
-                        <Label htmlFor="phone">Phone Number</Label>
-                        <Input
-                            type="number"
-                            id="phone"
-                            value={data.phone}
-                            onChange={(e) => setData("phone", e.target.value)}
-                            placeholder="Phone Number"
-                        />
-                        {errors.phone && (
-                            <p className="text-red-600">{errors.phone}</p>
-                        )}
+                        <Label htmlFor="how_much">
+                            How Much Money Want to Add?
+                        </Label>
+                        <Row type="rate">
+                            <div>
+                                <Label htmlFor="how_much">Afghani</Label>
+                                <Input
+                                    type="number"
+                                    id="money_af"
+                                    value={data.money_af}
+                                    onChange={(e) =>
+                                        setData("money_af", e.target.value)
+                                    }
+                                    placeholder="Afghani"
+                                />
+                                {errors.money_af && (
+                                    <p className="text-red-600">
+                                        {errors.money_af}
+                                    </p>
+                                )}
+                            </div>
+                            <div>
+                                <Label htmlFor="rate"> Rate </Label>
+                                <Input
+                                    type="number"
+                                    id="rate"
+                                    value={data.rate}
+                                    onChange={(e) =>
+                                        setData("rate", e.target.value)
+                                    }
+                                    placeholder="Exchange Rate"
+                                />
+                                {errors.rate && (
+                                    <p className="text-red-600">
+                                        {errors.rate}
+                                    </p>
+                                )}
+                            </div>
+                            <div>
+                                <Label htmlFor="money_us">Dollar </Label>
+                                <Input
+                                    type="number"
+                                    id="money_us"
+                                    value={
+                                        (data.money_us =
+                                            data.money_af / data.rate)
+                                    }
+                                    onChange={(e) =>
+                                        setData("money_us", e.target.value)
+                                    }
+                                    placeholder="US Dollar"
+                                />
+                                {errors.money_us && (
+                                    <p className="text-red-600">
+                                        {errors.money_us}
+                                    </p>
+                                )}
+                            </div>
+                        </Row>
                     </FormRow>
                 </div>
+
                 <div>
                     <FormRow type="student">
-                        <Label htmlFor="email">Eamil</Label>
-                        <Input
-                            type="email"
-                            id="email"
-                            value={data.email}
-                            onChange={(e) => setData("email", e.target.value)}
-                            placeholder="Eamil"
-                        />
-                        {errors.email && (
-                            <p className="text-red-600">{errors.email}</p>
+                        <Label htmlFor="partner_id">Partner Full Name</Label>
+                        <Select
+                            id="partner_id"
+                            aria-label="Default select example"
+                            value={data.partner_id}
+                            onChange={(e) =>
+                                setData("partner_id", e.target.value)
+                            }
+                        >
+                            <option value="" defaultChecked>
+                                Partner Full Name
+                            </option>
+                            {partners.map((partner) => (
+                                <option value={partner.id} key={partner.id}>
+                                    {partner.name} {partner.last}
+                                </option>
+                            ))}
+                        </Select>
+                        {errors.partner_id && (
+                            <p className="text-red-600">{errors.partner_id}</p>
                         )}
                     </FormRow>
-                    <FormRow type="student">
-                        <Label htmlFor="share">
-                            {id ? "Money $" : "Share %"}
-                        </Label>
-                        <Input
-                            type="number"
-                            id="share"
-                            value={data.share}
-                            onChange={(e) => setData("share", e.target.value)}
-                            placeholder={id ? "Money $" : "Share %"}
-                        />
-                        {errors.share && (
-                            <p className="text-red-600">{errors.share}</p>
-                        )}
-                    </FormRow>
-
                     <FormRow type="submit">
                         <Button
                             variation="secondary"

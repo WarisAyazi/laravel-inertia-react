@@ -4,6 +4,7 @@ import LinkBtn from "@/ui/LinkBtn";
 import styled from "styled-components";
 import Heading from "@/ui/Heading";
 import DeleteOutputForm from "./DeleteOutputForm";
+import { formatCurrency } from "@/utils/helpers";
 
 const Center = styled.div`
     display: flex;
@@ -26,16 +27,17 @@ function OutputTable({ output }) {
     return (
         <StyledFull>
             <Heading as="h2">Output Table</Heading>
-            <Table columns=" 1fr 2fr 2fr 2fr 2fr 2fr 2fr 2fr">
+            <Table columns="0.45fr 1.15fr 1fr 0.8fr 1fr 1fr 1.15fr 1.15fr 1.25fr">
                 <Table.Header>
                     <div>#</div>
                     <div>Who</div>
-                    <div>How much</div>
-                    <div>which_part</div>
-                    <div>type</div>
+                    <div>Afghani</div>
+                    <div>Rate</div>
+                    <div>Dollar</div>
+                    <div>Part</div>
                     <div>Save Date </div>
                     <div>Update Date </div>
-                    <div>Action</div>
+                    <div>Actions</div>
                 </Table.Header>
                 {output[0] === undefined ? (
                     <Center>
@@ -48,9 +50,10 @@ function OutputTable({ output }) {
                             <Table.Row key={i.id}>
                                 <div>{num++}</div>
                                 <div>{i.who}</div>
-                                <div>{i.how_much}</div>
+                                <div>{formatCurrency(i.money_af)} Af</div>
+                                <div>{formatCurrency(i.rate)} </div>
+                                <div>{formatCurrency(i.money_us)} $</div>
                                 <div>{i.which_part}</div>
-                                <div>{i.type}</div>
                                 <div>{i.created_at}</div>
                                 <div>{i.updated_at}</div>
                                 <Items>

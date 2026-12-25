@@ -15,25 +15,29 @@ const Center = styled.div`
 function AllPartners({ partners, filters }) {
     return (
         <>
-            <Row type="horizontal">
+            <Row type="">
                 <Heading as="h1">All Partners</Heading>
                 <FindById group="partner" filters={filters} />
-                <LinkBtn size="medium" href={route("partner.create")}>
-                    Add New Partner
-                </LinkBtn>
+                <Row type="score">
+                    <LinkBtn size="medium" href={route("subpartner")}>
+                        Add Sub Partner
+                    </LinkBtn>
+                    <LinkBtn size="medium" href={route("partner.create")}>
+                        Add Main Partner
+                    </LinkBtn>
+                </Row>
             </Row>
-            <Table columns="1fr 2fr 2fr 2fr 2fr 3fr 2fr 2fr">
+            <Table columns="1fr 2fr 2fr  2fr 3fr 2fr 2fr">
                 <Table.Header>
                     <div>ID</div>
                     <div>Name</div>
                     <div>Last Name</div>
                     <div>Phone</div>
                     <div>Email</div>
-                    <div>Share</div>
                     <div>Partnership Date</div>
                     <div>Action</div>
                 </Table.Header>
-                {partners === undefined ? (
+                {partners[0] === undefined ? (
                     <Center>
                         <p>No data could be found</p>
                     </Center>
@@ -47,7 +51,6 @@ function AllPartners({ partners, filters }) {
                                 <div>{pro.last}</div>
                                 <div>{pro.phone}</div>
                                 <div>{pro.email}</div>
-                                <div>{pro.share}</div>
                                 <div>{pro.created_at}</div>
                                 <div>
                                     <LinkBtn

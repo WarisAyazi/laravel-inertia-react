@@ -97,7 +97,6 @@ const getStatusFromProgress = (startDate, dueDate) => {
 export default function PartnerTable({ partner, pid }) {
     const { id, name, last, phone, email, share, created_at, updated_at } =
         partner;
-    console.log(name, pid);
 
     return (
         <div>
@@ -126,15 +125,6 @@ export default function PartnerTable({ partner, pid }) {
                         <div>{share || "N/A"}</div>
                         <div>{formatDate(created_at)}</div>
                         <div>{formatDate(updated_at)}</div>
-
-                        {/* <div>
-                            <LinkBtn
-                                size="small"
-                                href={route("partner.edit", id)}
-                            >
-                                Edit
-                            </LinkBtn>
-                        </div> */}
                     </Table.Row>
                 </Table>
             </Row>

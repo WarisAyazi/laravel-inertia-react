@@ -11,13 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('partners', function (Blueprint $table) {
+        Schema::create('diaries', function (Blueprint $table) {
             $table->id();
-            $table->string("name");
-            $table->string('last');
-            $table->integer('phone');
-            $table->string('email');
-            $table->integer("share")->nullable();
+            $table->string("who");
+            $table->string('which_part');
+            $table->float('money_af');
             $table->foreignId('project_id')->nullable()->references('id')->on('projects');
             $table->timestamps();
         });
@@ -28,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('partners');
+        Schema::dropIfExists('diaries');
     }
 };

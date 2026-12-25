@@ -31,7 +31,7 @@ const CustomTooltip = ({ active, payload, label }) => {
                         color: "#475569",
                     }}
                 >
-                    📅 Time: {label}
+                    Time: {label}
                 </p>
                 {payload.map((item, idx) => (
                     <p
@@ -75,26 +75,26 @@ export default function Statistic({
 
         // Parse separate incomes array
         incomes.forEach((inc) => {
-            if (inc.income_date && inc.income_amount) {
+            if (inc.income_date && inc.money_af) {
                 const d = new Date(inc.income_date);
                 if (d <= now) {
                     const timeKey = d.toISOString();
                     if (!timelineMap[timeKey])
                         timelineMap[timeKey] = { income: 0, output: 0 };
-                    timelineMap[timeKey].income += Number(inc.income_amount);
+                    timelineMap[timeKey].income += Number(inc.money_af);
                 }
             }
         });
 
         // Parse separate outputs array
         outputs.forEach((con) => {
-            if (con.output_date && con.output_amount) {
+            if (con.output_date && con.money_af) {
                 const d = new Date(con.output_date);
                 if (d <= now) {
                     const timeKey = d.toISOString();
                     if (!timelineMap[timeKey])
                         timelineMap[timeKey] = { income: 0, output: 0 };
-                    timelineMap[timeKey].output += Number(con.output_amount);
+                    timelineMap[timeKey].output += Number(con.money_af);
                 }
             }
         });
@@ -116,7 +116,7 @@ export default function Statistic({
                 day: "numeric",
             }),
             "Total Income": 0,
-            "Total Output (Output)": 0,
+            "Total Output ": 0,
         });
 
         // 4. Populate milestones with cumulative run rates
@@ -134,7 +134,7 @@ export default function Statistic({
                     minute: "2-digit",
                 }),
                 "Total Income": runningIncome,
-                "Total Output (Output)": runningOutput,
+                "Total Output ": runningOutput,
             });
         });
 
@@ -147,7 +147,7 @@ export default function Statistic({
                     day: "numeric",
                 }),
                 "Total Income": end > now ? null : runningIncome,
-                "Total Output (Output)": end > now ? null : runningOutput,
+                "Total Output": end > now ? null : runningOutput,
             });
         }
 
@@ -253,13 +253,13 @@ export default function Statistic({
 
                         <Line
                             type="monotone"
-                            dataKey="Total Output (Output)"
+                            dataKey="Total Output "
                             stroke="#ef4444"
                             strokeWidth={3}
                             connectNulls={false}
                             dot={(props) => {
                                 const { cx, cy, payload } = props;
-                                if (payload["Total Output (Output)"] === null)
+                                if (payload["Total Output"] === null)
                                     return null;
                                 return (
                                     <circle

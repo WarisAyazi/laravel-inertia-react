@@ -8,6 +8,7 @@ import "primeicons/primeicons.css";
 import 'primeflex/primeflex.css';
 
 import '../css/layout.css'
+import '../css/brand.css'
 
 
 import { createRoot } from 'react-dom/client';

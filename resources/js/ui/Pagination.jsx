@@ -5,11 +5,15 @@ const StyledPagination = styled.div`
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    padding: 1rem 0;
 `;
 
 const P = styled.p`
-    font-size: 1.4rem;
-    margin-left: 0.8rem;
+    font-size: 1.2rem;
+    margin: 0;
+    color: var(--town-muted, #78857b);
 
     & span {
         font-weight: 600;
@@ -18,7 +22,22 @@ const P = styled.p`
 
 const Buttons = styled.div`
     display: flex;
-    gap: 0.6rem;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+`;
+const DisabledPage = styled.span`
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.4rem;
+    min-height: 3.4rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--town-line, #e5e9df);
+    border-radius: 9px;
+    color: #a4ada5;
+    font-size: 1.2rem;
+    cursor: default;
 `;
 // Update PaginationButton to use Inertia's Link
 const PaginationButton = styled(Link).attrs({
@@ -26,28 +45,33 @@ const PaginationButton = styled(Link).attrs({
     preserveState: true, // Prevents filters from being cleared
 })`
     background-color: ${(props) =>
-        props.active ? "var(--color-brand-600)" : "var(--color-grey-50)"};
-    color: ${(props) => (props.active ? "var(--color-brand-50)" : "inherit")};
-    border: none;
-    border-radius: var(--border-radius-sm);
+        props.active ? "var(--primary-color)" : "#fff"};
+    color: ${(props) => (props.active ? "#fff" : "var(--town-ink, #25372f)")};
+    border: 1px solid ${(props) => props.active ? "var(--primary-color)" : "var(--town-line, #e5e9df)"};
+    border-radius: 9px;
     font-weight: 500;
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    padding: 0.6rem 1.2rem;
+    min-width: 3.4rem;
+    min-height: 3.4rem;
+    padding: 0.6rem 0.9rem;
     transition: all 0.3s;
     text-decoration: none;
 
     &:hover:not([disabled]) {
-        background-color: var(--color-brand-600);
-        color: var(--color-brand-50);
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: #fff;
     }
+
+    &[disabled], &[aria-disabled="true"] { opacity: .45; cursor: default; }
 `;
 
 function Pagination({ data }) {
-    const { links, from, to, total } = data;
+    const { links = [], from, to, total } = data || {};
 
     if (links.length <= 3) return null;
 
@@ -59,15 +83,19 @@ function Pagination({ data }) {
             </P>
 
             <Buttons>
-                {links.map((link, index) => (
-                    <PaginationButton
-                        key={index}
-                        href={link.url || "#"}
-                        active={link.active}
-                        disabled={!link.url}
-                        dangerouslySetInnerHTML={{ __html: link.label }}
-                    />
-                ))}
+                {links.map((link, index) =>
+                    link.url ? (
+                        <PaginationButton
+                            key={index}
+                            href={link.url}
+                            active={link.active}
+                            aria-label={link.label.replace(/&[^;]+;/g, "")}
+                            dangerouslySetInnerHTML={{ __html: link.label }}
+                        />
+                    ) : (
+                        <DisabledPage key={index} aria-disabled="true" dangerouslySetInnerHTML={{ __html: link.label }} />
+                    )
+                )}
             </Buttons>
         </StyledPagination>
     );
